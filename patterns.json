@@ -1,0 +1,658 @@
+{
+  "bikewale": {
+    "domain": "bikewale.com",
+    "search_box": [
+      "input[placeholder*='Search your bike']",
+      "input[placeholder*='Hero Xtreme']",
+      "input[type='text'][class*='search']",
+      "input[id*='search']",
+      "input[name='q']"
+    ],
+    "search_button": [
+      "button[type='submit']",
+      "button[class*='search']",
+      "i[class*='icon-search']"
+    ],
+    "bike_card": [
+      "div[class*='o-cJbHbW']",
+      "div[class*='bike-card']",
+      "a[href*='/bikes/']"
+    ],
+    "bike_title": [
+      "h3[class*='o-bqHweY']",
+      "h2[class*='bike-name']",
+      "a[class*='bike-title']"
+    ],
+    "bike_price": [
+      "span[class*='o-eemiLE']",
+      "span[class*='price']",
+      "div[class*='price']"
+    ],
+    "view_details": [
+      "a[class*='o-fzpihx']",
+      "a:contains('View Details')",
+      "a[href*='/bikes/']"
+    ],
+    "filter_brand": [
+      "div[class*='filter-brand']",
+      "button[class*='brand-filter']"
+    ],
+    "filter_price": [
+      "div[class*='filter-price']",
+      "input[placeholder*='budget']"
+    ],
+    "filter_mileage": [
+      "div[class*='filter-mileage']"
+    ],
+    "compare_bikes": [
+      "a[href='/compare-bikes/']",
+      "button:contains('Compare')"
+    ],
+    "get_on_road_price": [
+      "button:contains('Get On Road Price')",
+      "a[class*='getPrice']"
+    ],
+    "notify_me": [
+      "button:contains('Notify me')",
+      "a[class*='notify']"
+    ],
+    "download_brochure": [
+      "button:contains('Download Brochure')",
+      "a[class*='brochure']"
+    ],
+    "bike_specifications": [
+      "div[class*='specifications']",
+      "section[class*='specs']"
+    ],
+    "mileage_info": [
+      "span:contains('kmpl')",
+      "div[class*='mileage']"
+    ],
+    "engine_capacity": [
+      "span:contains('cc')",
+      "div[class*='engine']"
+    ],
+    "user_reviews": [
+      "a[href*='/user-reviews/']",
+      "div[class*='reviews']"
+    ],
+    "rating": [
+      "span[class*='rating']",
+      "div[class*='rating']"
+    ],
+    "bike_images": [
+      "img[class*='bike-image']",
+      "img[alt*='bike']"
+    ],
+    "view_all_images": [
+      "a:contains('View All Images')",
+      "button[class*='gallery']"
+    ],
+    "city_selector": [
+      "select[name='city']",
+      "input[placeholder*='Select City']",
+      "button[class*='city-select']"
+    ],
+    "used_bikes_link": [
+      "a[href='/used/']",
+      "a:contains('Used Bikes')"
+    ],
+    "new_bikes_link": [
+      "a[href='/new-bikes-in-india/']",
+      "a:contains('New Bikes')"
+    ],
+    "electric_bikes_link": [
+      "a[href*='electric']",
+      "a:contains('Electric')"
+    ],
+    "popular_brands": [
+      "div[class*='popular-brands']",
+      "section[class*='brands']"
+    ],
+    "brand_hero": [
+      "a[href*='/hero-bikes/']",
+      "img[alt*='Hero']"
+    ],
+    "brand_bajaj": [
+      "a[href*='/bajaj-bikes/']",
+      "img[alt*='Bajaj']"
+    ],
+    "brand_tvs": [
+      "a[href*='/tvs-bikes/']",
+      "img[alt*='TVS']"
+    ],
+    "brand_royalenfield": [
+      "a[href*='/royal-enfield-bikes/']",
+      "img[alt*='Royal Enfield']"
+    ],
+    "brand_honda": [
+      "a[href*='/honda-bikes/']",
+      "img[alt*='Honda']"
+    ],
+    "brand_yamaha": [
+      "a[href*='/yamaha-bikes/']",
+      "img[alt*='Yamaha']"
+    ],
+    "brand_suzuki": [
+      "a[href*='/suzuki-bikes/']",
+      "img[alt*='Suzuki']"
+    ],
+    "brand_ktm": [
+      "a[href*='/ktm-bikes/']",
+      "img[alt*='KTM']"
+    ],
+    "news_link": [
+      "a[href*='/news/']",
+      "a:contains('News')"
+    ],
+    "videos_link": [
+      "a[href*='/videos/']",
+      "a:contains('Videos')"
+    ],
+    "emi_calculator": [
+      "a[href*='/emi-calculator/']",
+      "button:contains('EMI Calculator')"
+    ],
+    "book_test_ride": [
+      "button:contains('Book Test Ride')",
+      "a[class*='test-ride']"
+    ]
+  },
+  "google": {
+    "domain": "google.com",
+    "search_box": [
+      "textarea[name='q']",
+      "input[name='q']",
+      "input[title='Search']"
+    ],
+    "search_button": [
+      "button[name='btnK']",
+      "input[name='btnK']",
+      "button[aria-label='Google Search']"
+    ],
+    "accept_cookies": [
+      "button:contains('Accept all')",
+      "button[id='L2AGLb']"
+    ]
+  },
+  "bing": {
+    "domain": "bing.com",
+    "search_box": [
+      "input[name='q']",
+      "input[id='sb_form_q']"
+    ],
+    "search_button": [
+      "input[id='search_icon']",
+      "button[id='search_icon']"
+    ]
+  },
+  "duckduckgo": {
+    "domain": "duckduckgo.com",
+    "search_box": [
+      "input[name='q']",
+      "input[id='search_form_input_homepage']"
+    ],
+    "search_button": [
+      "button[id='search_button_homepage']"
+    ]
+  },
+  "amazon": {
+    "domain": "amazon.in",
+    "search_box": [
+      "input[id='twotabsearchtextbox']",
+      "input[name='field-keywords']"
+    ],
+    "search_button": [
+      "input[id='nav-search-submit-button']",
+      "input[value='Go']"
+    ],
+    "continue_button": [
+      "a[href*='redirect']",
+      "button:contains('Continue')"
+    ],
+    "product_title": [
+      "span[id='productTitle']",
+      "h1[id='title']"
+    ],
+    "product_price": [
+      "span.a-price-whole",
+      "span[class*='priceToPay']"
+    ],
+    "add_to_cart": [
+      "input[id='add-to-cart-button']",
+      "button[id='add-to-cart-button']"
+    ],
+    "buy_now": [
+      "input[id='buy-now-button']"
+    ]
+  },
+  "flipkart": {
+    "domain": "flipkart.com",
+    "search_box": [
+      "input[name='q']",
+      "input[class*='_3704LK']",
+      "input[placeholder='Search for products, brands and more']"
+    ],
+    "search_button": [
+      "button[type='submit']",
+      "button[class*='_2iLD__']"
+    ],
+    "close_login_popup": [
+      "button[class*='_2KpZ6l']",
+      "button:contains('✕')"
+    ],
+    "product_title": [
+      "span.B_NuCI",
+      "h1[class*='yhB1nd']"
+    ],
+    "product_price": [
+      "div._30jeq3",
+      "div[class*='_30jeq3']"
+    ],
+    "add_to_cart": [
+      "button[class*='_2KpZ6l _2U9uOA']",
+      "button:contains('ADD TO CART')"
+    ]
+  },
+  "ebay": {
+    "domain": "ebay.com",
+    "search_box": [
+      "input[id='gh-ac']",
+      "input[name='_nkw']"
+    ],
+    "search_button": [
+      "input[id='gh-btn']",
+      "button[id='gh-btn']"
+    ],
+    "product_title": [
+      "h1[class*='x-item-title']"
+    ],
+    "product_price": [
+      "span[class*='x-price-primary']"
+    ]
+  },
+  "meesho": {
+    "domain": "meesho.com",
+    "search_box": [
+      "input[placeholder='Try Saree, Kurti or Search by Product Code']"
+    ],
+    "search_button": [
+      "button[type='submit']"
+    ]
+  },
+  "myntra": {
+    "domain": "myntra.com",
+    "search_box": [
+      "input[class*='desktop-searchBar']",
+      "input[placeholder='Search for products, brands and more']"
+    ],
+    "search_button": [
+      "a[class*='desktop-submit']"
+    ],
+    "product_title": [
+      "h1[class*='pdp-title']"
+    ]
+  },
+  "ajio": {
+    "domain": "ajio.com",
+    "search_box": [
+      "input[name='searchVal']"
+    ],
+    "search_button": [
+      "button[class*='rilrtl-button']"
+    ]
+  },
+  "youtube": {
+    "domain": "youtube.com",
+    "search_box": [
+      "input[id='search']",
+      "input[name='search_query']"
+    ],
+    "search_button": [
+      "button[id='search-icon-legacy']"
+    ],
+    "play_video": [
+      "video",
+      ".html5-main-video"
+    ],
+    "first_video": [
+      "a#video-title",
+      "a.yt-simple-endpoint.style-scope.ytd-video-renderer"
+    ],
+    "like_button": [
+      "button[aria-label*='like this video']"
+    ],
+    "subscribe_button": [
+      "button[aria-label*='Subscribe']"
+    ]
+  },
+  "vimeo": {
+    "domain": "vimeo.com",
+    "search_box": [
+      "input[name='q']"
+    ],
+    "search_button": [
+      "button[type='submit']"
+    ],
+    "play_video": [
+      "video"
+    ]
+  },
+  "twitch": {
+    "domain": "twitch.tv",
+    "search_box": [
+      "input[type='search']"
+    ],
+    "search_button": [
+      "button[aria-label='Search']"
+    ]
+  },
+  "google_flights": {
+    "domain": "google.com/travel/flights",
+    "search_box": [
+      "input[placeholder*='Where']",
+      "input[aria-label*='Where']"
+    ],
+    "date_picker": [
+      "input[placeholder*='Departure']",
+      "input[aria-label*='Departure']"
+    ],
+    "search_button": [
+      "button[aria-label='Search']"
+    ]
+  },
+  "skyscanner": {
+    "domain": "skyscanner.co.in",
+    "search_box": [
+      "input[placeholder*='From']",
+      "input[id='origin']"
+    ],
+    "destination_box": [
+      "input[placeholder*='To']",
+      "input[id='destination']"
+    ],
+    "date_picker": [
+      "input[placeholder*='Depart']"
+    ],
+    "search_button": [
+      "button[type='submit']",
+      "a[class*='BpkButton']"
+    ]
+  },
+  "makemytrip": {
+    "domain": "makemytrip.com",
+    "search_box": [
+      "input[id='fromCity']",
+      "input[placeholder*='From']"
+    ],
+    "destination_box": [
+      "input[id='toCity']"
+    ],
+    "date_picker": [
+      "input[id='departure']"
+    ],
+    "search_button": [
+      "a[class*='primaryBtn']"
+    ],
+    "close_login": [
+      "span[class*='commonModal__close']"
+    ]
+  },
+  "cleartrip": {
+    "domain": "cleartrip.com",
+    "search_box": [
+      "input[placeholder*='Where from']"
+    ],
+    "destination_box": [
+      "input[placeholder*='Where to']"
+    ],
+    "date_picker": [
+      "input[placeholder*='Departure date']"
+    ],
+    "search_button": [
+      "button[class*='c-btn-primary']"
+    ]
+  },
+  "expedia": {
+    "domain": "expedia.com",
+    "search_box": [
+      "button[data-stid='origin_select']",
+      "input[id='FlightSearchForm_ORIGIN']"
+    ],
+    "destination_box": [
+      "button[data-stid='destination_select']"
+    ],
+    "search_button": [
+      "button[data-testid='submit-button']"
+    ]
+  },
+  "kayak": {
+    "domain": "kayak.co.in",
+    "search_box": [
+      "input[aria-label*='Flight origin']"
+    ],
+    "destination_box": [
+      "input[aria-label*='Flight destination']"
+    ],
+    "search_button": [
+      "button[aria-label='Search']"
+    ]
+  },
+  "booking": {
+    "domain": "booking.com",
+    "search_box": [
+      "input[name='ss']",
+      "input[placeholder*='Where are you going']"
+    ],
+    "checkin_date": [
+      "input[name='checkin']"
+    ],
+    "checkout_date": [
+      "input[name='checkout']"
+    ],
+    "search_button": [
+      "button[type='submit']"
+    ]
+  },
+  "airbnb": {
+    "domain": "airbnb.com",
+    "search_box": [
+      "input[id='bigsearch-query-location-input']"
+    ],
+    "search_button": [
+      "button[data-testid='structured-search-input-search-button']"
+    ]
+  },
+  "oyo": {
+    "domain": "oyorooms.com",
+    "search_box": [
+      "input[placeholder*='Search']"
+    ],
+    "search_button": [
+      "button[class*='oyo-button']"
+    ]
+  },
+  "twitter": {
+    "domain": "twitter.com",
+    "search_box": [
+      "input[data-testid='SearchBox_Search_Input']",
+      "input[placeholder='Search']"
+    ],
+    "tweet_button": [
+      "a[data-testid='SideNav_NewTweet_Button']"
+    ],
+    "like_button": [
+      "button[data-testid='like']"
+    ]
+  },
+  "linkedin": {
+    "domain": "linkedin.com",
+    "search_box": [
+      "input[placeholder*='Search']"
+    ],
+    "post_button": [
+      "button[class*='share-box-feed-entry__trigger']"
+    ]
+  },
+  "instagram": {
+    "domain": "instagram.com",
+    "search_box": [
+      "input[placeholder='Search']"
+    ],
+    "like_button": [
+      "button[aria-label*='Like']"
+    ]
+  },
+  "facebook": {
+    "domain": "facebook.com",
+    "search_box": [
+      "input[placeholder='Search Facebook']",
+      "input[type='search']"
+    ]
+  },
+  "reddit": {
+    "domain": "reddit.com",
+    "search_box": [
+      "input[placeholder='Search Reddit']"
+    ],
+    "upvote_button": [
+      "button[aria-label='upvote']"
+    ]
+  },
+  "swiggy": {
+    "domain": "swiggy.com",
+    "search_box": [
+      "input[placeholder*='Search']",
+      "input[id='location']"
+    ],
+    "search_button": [
+      "button[type='submit']"
+    ]
+  },
+  "zomato": {
+    "domain": "zomato.com",
+    "search_box": [
+      "input[placeholder*='Search']"
+    ],
+    "location_box": [
+      "input[placeholder*='location']"
+    ]
+  },
+  "ubereats": {
+    "domain": "ubereats.com",
+    "search_box": [
+      "input[id='location-typeahead-home-input']"
+    ],
+    "search_button": [
+      "button[aria-label='Find Food']"
+    ]
+  },
+  "linkedin_jobs": {
+    "domain": "linkedin.com/jobs",
+    "search_box": [
+      "input[aria-label*='Search by title']"
+    ],
+    "location_box": [
+      "input[aria-label*='City']"
+    ],
+    "search_button": [
+      "button[class*='jobs-search-box__submit-button']"
+    ]
+  },
+  "naukri": {
+    "domain": "naukri.com",
+    "search_box": [
+      "input[placeholder*='Skills']",
+      "input[id='qsb-keyword-sugg']"
+    ],
+    "location_box": [
+      "input[placeholder*='Location']"
+    ],
+    "search_button": [
+      "button[class*='qsbSubmit']"
+    ]
+  },
+  "indeed": {
+    "domain": "indeed.com",
+    "search_box": [
+      "input[id='text-input-what']"
+    ],
+    "location_box": [
+      "input[id='text-input-where']"
+    ],
+    "search_button": [
+      "button[type='submit']"
+    ]
+  },
+  "medium": {
+    "domain": "medium.com",
+    "search_box": [
+      "input[placeholder='Search Medium']"
+    ]
+  },
+  "quora": {
+    "domain": "quora.com",
+    "search_box": [
+      "input[placeholder='Search Quora']"
+    ]
+  },
+  "stackoverflow": {
+    "domain": "stackoverflow.com",
+    "search_box": [
+      "input[name='q']",
+      "input[placeholder*='Search']"
+    ]
+  },
+  "github": {
+    "domain": "github.com",
+    "search_box": [
+      "input[name='q']",
+      "input[placeholder='Search or jump to…']"
+    ],
+    "search_button": [
+      "button[type='submit']"
+    ]
+  },
+  "netflix": {
+    "domain": "netflix.com",
+    "search_box": [
+      "input[placeholder='Titles, people, genres']"
+    ]
+  },
+  "hotstar": {
+    "domain": "hotstar.com",
+    "search_box": [
+      "input[type='text']"
+    ]
+  },
+  "primevideo": {
+    "domain": "primevideo.com",
+    "search_box": [
+      "input[placeholder='Search']"
+    ]
+  },
+  "gmail": {
+    "domain": "mail.google.com",
+    "search_box": [
+      "input[aria-label='Search mail']"
+    ],
+    "compose_button": [
+      "div[class*='T-I-KE']"
+    ]
+  },
+  "whatsapp_web": {
+    "domain": "web.whatsapp.com",
+    "search_box": [
+      "div[contenteditable='true'][data-tab='3']"
+    ],
+    "message_box": [
+      "div[contenteditable='true'][data-tab='10']"
+    ]
+  },
+  "telegram_web": {
+    "domain": "web.telegram.org",
+    "search_box": [
+      "input[class*='input-search']"
+    ]
+  }
+}

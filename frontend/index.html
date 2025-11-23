@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Automation Bot</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
+            background: linear-gradient(135deg, #0a0e27 0%, #0f1428 50%, #0a0e27 100%);
+            color: #e8eef5;
+            min-height: 100vh;
+            padding: 40px 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Subtle animated background grid */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(0deg, transparent 24%, rgba(148, 163, 184, .05) 25%, rgba(148, 163, 184, .05) 26%, transparent 27%, transparent 74%, rgba(148, 163, 184, .05) 75%, rgba(148, 163, 184, .05) 76%, transparent 77%, transparent),
+                linear-gradient(90deg, transparent 24%, rgba(148, 163, 184, .05) 25%, rgba(148, 163, 184, .05) 26%, transparent 27%, transparent 74%, rgba(148, 163, 184, .05) 75%, rgba(148, 163, 184, .05) 76%, transparent 77%, transparent);
+            background-size: 60px 60px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        h1 {
+            font-size: 4.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ffffff 0%, #e8eef5 50%, #c7cfe8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 16px;
+            letter-spacing: -1px;
+            line-height: 1.1;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #94a3b8;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+        }
+
+        .input-section {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 60px;
+            margin-top: 40px;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        input {
+            flex: 1;
+            padding: 16px 24px;
+            background: rgba(15, 23, 42, 0.4);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            border-radius: 12px;
+            color: #e8eef5;
+            font-size: 1.05rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            font-weight: 500;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #6366f1;
+            background: rgba(15, 23, 42, 0.8);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15), 0 8px 32px rgba(99, 102, 241, 0.2);
+            transform: translateY(-2px);
+        }
+
+        input::placeholder {
+            color: #64748b;
+            font-weight: 400;
+        }
+
+        button {
+            padding: 16px 40px;
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 8px 24px rgba(99, 102, 241, 0.3);
+            letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        button:hover::before {
+            left: 100%;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 32px rgba(99, 102, 241, 0.4);
+        }
+
+        button:active {
+            transform: translateY(-1px);
+        }
+
+        .results-section {
+            margin-bottom: 60px;
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+        }
+
+        .result-item {
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.5) 0%, rgba(15, 23, 42, 0.3) 100%);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(148, 163, 184, 0.15);
+            border-radius: 16px;
+            padding: 32px;
+            margin-bottom: 24px;
+            animation: slideIn 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .result-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 200%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(99, 102, 241, 0.1), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .result-item:hover {
+            border-color: rgba(99, 102, 241, 0.3);
+            box-shadow: 0 12px 48px rgba(99, 102, 241, 0.2);
+        }
+
+        .result-item:hover::before {
+            left: 100%;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .result-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 20px;
+            gap: 16px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .result-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #f1f5f9;
+            letter-spacing: -0.5px;
+        }
+
+        .result-time {
+            font-size: 0.95rem;
+            color: #94a3b8;
+            white-space: nowrap;
+            font-weight: 500;
+        }
+
+        .status {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: rgba(34, 197, 94, 0.15);
+            border: 1px solid rgba(34, 197, 94, 0.3);
+            border-radius: 8px;
+            color: #22c55e;
+            font-size: 0.95rem;
+            font-weight: 600;
+            backdrop-filter: blur(10px);
+        }
+
+        .status.error {
+            background: rgba(239, 68, 68, 0.15);
+            border-color: rgba(239, 68, 68, 0.3);
+            color: #ef4444;
+        }
+
+        .error-box {
+            background: rgba(239, 68, 68, 0.08);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: #fca5a5;
+            padding: 16px 20px;
+            border-radius: 10px;
+            margin: 16px 0;
+            font-size: 0.95rem;
+            backdrop-filter: blur(10px);
+            position: relative;
+            z-index: 1;
+        }
+
+        .video-container {
+            margin: 24px 0;
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 8px 32px rgba(99, 102, 241, 0.2);
+        }
+
+        .video-container iframe {
+            width: 100%;
+            height: 450px;
+            border: none;
+        }
+
+        .recommendations {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 28px 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .recommendation-card {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.12) 0%, rgba(139, 92, 246, 0.08) 100%);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(99, 102, 241, 0.25);
+            border-radius: 14px;
+            padding: 24px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .recommendation-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.2), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .recommendation-card:hover::before {
+            opacity: 1;
+        }
+
+        .recommendation-card:hover {
+            border-color: rgba(99, 102, 241, 0.5);
+            box-shadow: 0 12px 40px rgba(99, 102, 241, 0.25);
+            transform: translateY(-6px);
+        }
+
+        .recommendation-card.top-pick {
+            border-color: rgba(245, 158, 11, 0.4);
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.15) 0%, rgba(245, 158, 11, 0.05) 100%);
+            box-shadow: 0 8px 32px rgba(245, 158, 11, 0.15);
+        }
+
+        .recommendation-card.top-pick:hover {
+            box-shadow: 0 12px 48px rgba(245, 158, 11, 0.25);
+            border-color: rgba(245, 158, 11, 0.6);
+        }
+
+        .card-type {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #94a3b8;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .card-type.top {
+            color: #f59e0b;
+        }
+
+        .product-name {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #f1f5f9;
+            margin-bottom: 12px;
+            letter-spacing: -0.3px;
+        }
+
+        .product-price {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #22c55e;
+            margin-bottom: 14px;
+            letter-spacing: -0.5px;
+        }
+
+        .product-reason {
+            font-size: 0.95rem;
+            color: #cbd5e1;
+            line-height: 1.6;
+            font-weight: 500;
+        }
+
+        .analysis-section {
+            background: linear-gradient(135deg, rgba(51, 65, 85, 0.3) 0%, rgba(30, 41, 59, 0.5) 100%);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(148, 163, 184, 0.15);
+            border-radius: 16px;
+            padding: 32px;
+            margin: 28px 0;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
+
+        .analysis-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #f1f5f9;
+            margin-bottom: 20px;
+            letter-spacing: -0.5px;
+        }
+
+        .analysis-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .analysis-item {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(10px);
+            padding: 18px;
+            border-radius: 10px;
+            border-left: 3px solid #6366f1;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(99, 102, 241, 0.1);
+        }
+
+        .analysis-item:hover {
+            transform: translateY(-3px);
+            border-color: rgba(99, 102, 241, 0.3);
+            box-shadow: 0 8px 16px rgba(99, 102, 241, 0.15);
+        }
+
+        .analysis-label {
+            font-size: 0.85rem;
+            color: #94a3b8;
+            margin-bottom: 8px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .analysis-value {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #f1f5f9;
+            letter-spacing: -0.5px;
+        }
+
+        .findings-list {
+            list-style: none;
+        }
+
+        .findings-list li {
+            padding: 12px 0;
+            padding-left: 24px;
+            position: relative;
+            color: #cbd5e1;
+            line-height: 1.7;
+            font-weight: 500;
+        }
+
+        .findings-list li:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #6366f1;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .advice-box {
+            background: rgba(99, 102, 241, 0.1);
+            border-left: 3px solid #6366f1;
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+
+        .advice-title {
+            color: #6366f1;
+            font-weight: 700;
+            margin-bottom: 10px;
+            letter-spacing: -0.3px;
+        }
+
+        .advice-text {
+            color: #cbd5e1;
+            line-height: 1.7;
+            font-weight: 500;
+        }
+
+        .products-table {
+            width: 100%;
+            margin: 28px 0;
+            border-collapse: collapse;
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+            z-index: 1;
+        }
+
+        .products-table th {
+            background: rgba(99, 102, 241, 0.15);
+            padding: 14px 16px;
+            text-align: left;
+            font-weight: 700;
+            color: #cbd5e1;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+            letter-spacing: 0.5px;
+        }
+
+        .products-table td {
+            padding: 14px 16px;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+            color: #cbd5e1;
+            font-weight: 500;
+        }
+
+        .products-table tr:hover {
+            background: rgba(99, 102, 241, 0.08);
+        }
+
+        .score {
+            font-weight: 700;
+            color: #22c55e;
+        }
+
+        .recent-commands {
+            margin-top: 60px;
+            animation: fadeInUp 0.8s ease-out 0.6s both;
+        }
+
+        .recent-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #f1f5f9;
+            letter-spacing: -0.3px;
+        }
+
+        .command-tag {
+            display: inline-block;
+            background: rgba(99, 102, 241, 0.12);
+            border: 1px solid rgba(99, 102, 241, 0.25);
+            padding: 10px 18px;
+            margin: 8px 8px 8px 0;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            color: #cbd5e1;
+            font-size: 0.95rem;
+            font-weight: 600;
+            backdrop-filter: blur(10px);
+        }
+
+        .command-tag:hover {
+            background: rgba(99, 102, 241, 0.25);
+            border-color: rgba(99, 102, 241, 0.6);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.2);
+        }
+
+        .loading {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            border-radius: 50%;
+            animation: pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+            box-shadow: 0 0 10px rgba(99, 102, 241, 0.5);
+        }
+
+        @keyframes pulse {
+            0%, 100% { 
+                opacity: 1;
+                transform: scale(1);
+            }
+            50% { 
+                opacity: 0.5;
+                transform: scale(1.2);
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.8rem;
+            }
+
+            .input-section {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            button {
+                width: 100%;
+            }
+
+            .result-item {
+                padding: 24px;
+            }
+
+            .recommendations {
+                grid-template-columns: 1fr;
+            }
+
+            .analysis-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Engine-X Web Automation</h1>
+            <p class="subtitle">Search products, play videos, or get information</p>
+        </header>
+
+        <div class="input-section">
+            <input type="text" id="commandInput" placeholder="Try: 'which helmet to buy for 5000rs budget Amazon.in' or 'play ride it on yt'">
+            <button onclick="sendCommand()">Send</button>
+        </div>
+
+        <div id="resultsSection" class="results-section"></div>
+
+        <div id="recentCommandsSection" class="recent-commands" style="display: none;">
+            <div class="recent-title">Recent Commands</div>
+            <div id="recentCommandsList"></div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = '/command';
+        // Load commands from localStorage
+        function loadRecentCommands() {
+            const stored = localStorage.getItem('recentCommands');
+            return stored ? JSON.parse(stored) : [];
+        }
+
+        function saveRecentCommands(commands) {
+            localStorage.setItem('recentCommands', JSON.stringify(commands));
+            updateRecentCommandsUI();
+        }
+
+        function updateRecentCommandsUI() {
+            const commands = loadRecentCommands();
+            const listEl = document.getElementById('recentCommandsList');
+            const sectionEl = document.getElementById('recentCommandsSection');
+
+            if (commands.length === 0) {
+                sectionEl.style.display = 'none';
+                return;
+            }
+
+            sectionEl.style.display = 'block';
+            listEl.innerHTML = commands.map(cmd => 
+                `<span class="command-tag" onclick="retryCommand('${cmd.replace(/'/g, "\\'")}')">${cmd}</span>`
+            ).join('');
+        }
+
+        function addRecentCommand(cmd) {
+            let commands = loadRecentCommands();
+            commands = commands.filter(c => c !== cmd);
+            commands.unshift(cmd);
+            commands = commands.slice(0, 10);
+            saveRecentCommands(commands);
+        }
+
+        async function sendCommand() {
+            const input = document.getElementById('commandInput');
+            const instruction = input.value.trim();
+
+            if (!instruction) return;
+
+            addRecentCommand(instruction);
+            input.value = '';
+
+            const resultEl = document.createElement('div');
+            resultEl.className = 'result-item';
+            resultEl.innerHTML = `
+                <div class="result-header">
+                    <div class="result-title">${instruction}</div>
+                    <div style="display: flex; gap: 12px; align-items: center;">
+                        <span style="color: #94a3b8; font-size: 0.9rem;">${new Date().toLocaleTimeString()}</span>
+                        <span class="loading"></span>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('resultsSection').insertAdjacentElement('afterbegin', resultEl);
+
+            try {
+                const response = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ instruction })
+                });
+
+                if (!response.ok) throw new Error(`API Error: ${response.status}`);
+
+                const data = await response.json();
+                console.log("[v0] API Response:", data);
+
+                displayResult(resultEl, data);
+            } catch (error) {
+                console.error("[v0] Error:", error);
+                resultEl.innerHTML += `<div class="error-box">Error: ${error.message}</div>`;
+            }
+        }
+
+        function displayResult(resultEl, data) {
+            let content = `
+                <div class="result-header">
+                    <div class="result-title">${resultEl.querySelector('.result-title').textContent}</div>
+                    <div style="display: flex; gap: 12px; align-items: center;">
+                        <span style="color: #94a3b8; font-size: 0.9rem;">${new Date().toLocaleTimeString()}</span>
+                        <span class="status">✓ Success</span>
+                    </div>
+                </div>
+            `;
+
+            // Handle video results
+            if (data.url && (data.url.includes('youtube.com') || data.url.includes('youtu.be'))) {
+                const videoId = extractYouTubeId(data.url);
+                if (videoId) {
+                    content += `
+                        <div class="video-container">
+                            <iframe src="https://www.youtube.com/embed/${videoId}" allowfullscreen></iframe>
+                        </div>
+                    `;
+                }
+            }
+
+
+            // Handle flight results
+            if (data.all_flights || data.cheapest_flight) {
+                try {
+                    content += '<div class="flight-results">';
+
+                    // Display analysis if available
+                    if (data.analysis) {
+                        const analysis = data.analysis;
+
+                        // Best value flight
+                        if (analysis.best_value) {
+                            const flight = analysis.best_value;
+                            content += `
+                                <div class="recommendation-card top-pick">
+                                    <div class="card-type top">★ Best Value</div>
+                                    <div class="product-name">${flight.airline}</div>
+                                    <div class="product-price">₹${flight.price.toLocaleString()}</div>
+                                    <div class="product-reason">${flight.why_recommended}</div>
+                                </div>
+                            `;
+                        }
+
+                        // Cheapest flight
+                        if (analysis.cheapest_flight) {
+                            const flight = analysis.cheapest_flight;
+                            content += `
+                                <div class="recommendation-card">
+                                    <div class="card-type">💰 Cheapest</div>
+                                    <div class="product-name">${flight.airline}</div>
+                                    <div style="display: flex; justify-content: space-between; margin: 8px 0;">
+                                        <span style="color: #cbd5e1;">${flight.departure} → ${flight.arrival}</span>
+                                        <span style="color: #94a3b8;">${flight.duration}</span>
+                                    </div>
+                                    <div class="product-price">₹${flight.price.toLocaleString()}</div>
+                                    <div style="color: #94a3b8; font-size: 0.9rem; margin-top: 4px;">${flight.stops}</div>
+                                    <div class="product-reason">${flight.why_recommended}</div>
+                                </div>
+                            `;
+                        }
+
+                        // Fastest option
+                        if (analysis.fastest_option) {
+                            const flight = analysis.fastest_option;
+                            content += `
+                                <div class="recommendation-card">
+                                    <div class="card-type">⚡ Fastest</div>
+                                    <div class="product-name">${flight.airline}</div>
+                                    <div class="product-price">₹${flight.price.toLocaleString()}</div>
+                                    <div style="color: #cbd5e1; margin: 4px 0;">Duration: ${flight.duration}</div>
+                                    <div class="product-reason">${flight.why_recommended}</div>
+                                </div>
+                            `;
+                        }
+
+                        // Analysis summary
+                        if (analysis.analysis) {
+                            const analysisData = analysis.analysis;
+                            content += `
+                                <div class="analysis-section">
+                                    <div class="analysis-title">Flight Analysis</div>
+                                    <div class="analysis-grid">
+                                        <div class="analysis-item">
+                                            <div class="analysis-label">Total Flights Found</div>
+                                            <div class="analysis-value">${analysisData.total_flights_found || 0}</div>
+                                        </div>
+                                        <div class="analysis-item">
+                                            <div class="analysis-label">Price Range</div>
+                                            <div class="analysis-value">₹${analysisData.price_range || 'N/A'}</div>
+                                        </div>
+                                        <div class="analysis-item">
+                                            <div class="analysis-label">Average Price</div>
+                                            <div class="analysis-value">₹${(analysisData.average_price || 0).toLocaleString()}</div>
+                                        </div>
+                                    </div>
+                            `;
+
+                            if (analysisData.recommendations && Array.isArray(analysisData.recommendations)) {
+                                content += `
+                                    <div style="margin-top: 16px;">
+                                        <strong style="color: #cbd5e1;">Recommendations:</strong>
+                                        <ul class="findings-list">
+                                            ${analysisData.recommendations.map(r => `<li>${r}</li>`).join('')}
+                                        </ul>
+                                    </div>
+                                `;
+                            }
+
+                            if (analysisData.best_time_to_book) {
+                                content += `
+                                    <div class="advice-box">
+                                        <div class="advice-title">Best Time to Book</div>
+                                        <div class="advice-text">${analysisData.best_time_to_book}</div>
+                                    </div>
+                                `;
+                            }
+
+                            content += '</div>';
+                        }
+                    }
+
+                    // Display all flights table
+                    if (data.all_flights && Array.isArray(data.all_flights) && data.all_flights.length > 0) {
+                        content += `
+                            <div style="margin-top: 24px;">
+                                <h3 style="color: #f1f5f9; margin-bottom: 16px;">All Available Flights</h3>
+                                <table class="products-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Airline</th>
+                                            <th>Departure</th>
+                                            <th>Arrival</th>
+                                            <th>Duration</th>
+                                            <th>Stops</th>
+                                            <th>Price</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        ${data.all_flights.map(flight => `
+                                            <tr>
+                                                <td>${flight.airline}</td>
+                                                <td>${flight.departure}</td>
+                                                <td>${flight.arrival}</td>
+                                                <td>${flight.duration}</td>
+                                                <td>${flight.stops}</td>
+                                                <td><strong>₹${flight.price.toLocaleString()}</strong></td>
+                                            </tr>
+                                        `).join('')}
+                                    </tbody>
+                                </table>
+                            </div>
+                        `;
+                    }
+
+                    content += '</div>';
+                } catch (error) {
+                    console.error('[v0] Error displaying flight results:', error);
+                }
+            }
+
+
+            // Handle product recommendations
+            if (data.recommendation) {
+                try {
+                    let recommendation = data.recommendation;
+                    
+                    // Try to parse if it's a string with robust extraction
+                    if (typeof recommendation === 'string') {
+                        let jsonString = recommendation;
+
+                        // First, try to extract from markdown code blocks (most common pattern)
+                        // Matches: ```json ... ``` or ``` ... ```
+                        const jsonBlockMatch = recommendation.match(/```(?:json)?\s*([\s\S]*?)\s*```/);
+                        if (jsonBlockMatch) {
+                            jsonString = jsonBlockMatch[1].trim();
+                            console.log('[v0] Extracted JSON from markdown code block');
+                        } else {
+                            // If no code block, try to find raw JSON object
+                            // Look for patterns starting with { and ending with }
+                            const jsonObjMatch = recommendation.match(/\{[\s\S]*\}/);
+                            if (jsonObjMatch) {
+                                jsonString = jsonObjMatch[0].trim();
+                                console.log('[v0] Extracted raw JSON object');
+                            }
+                        }
+
+                        try {
+                            recommendation = JSON.parse(jsonString);
+                            console.log('[v0] Successfully parsed recommendation:', recommendation);
+                        } catch (parseError) {
+                            console.error('[v0] Failed to parse recommendation data:', parseError);
+                            console.error('[v0] Attempted to parse:', jsonString.substring(0, 200));
+
+                            // Check if JSON is truncated/incomplete
+                            const isTruncated = parseError.message.includes('Unexpected end') || 
+                                              parseError.message.includes('after array element') ||
+                                              parseError.message.includes('Unterminated');
+
+                            const errorTitle = isTruncated ? 
+                                '⚠️ Incomplete Response Received' : 
+                                '❌ Failed to parse recommendation data';
+
+                            const errorExplanation = isTruncated ?
+                                'The backend returned incomplete JSON data. This usually happens when the LLM response is too long and gets cut off.' :
+                                'The response from the backend is not valid JSON format.';
+
+                            resultEl.innerHTML = `
+                                <div class="result-header">
+                                    <div class="result-title">${resultEl.querySelector('.result-title').textContent}</div>
+                                    <div style="display: flex; gap: 12px; align-items: center;">
+                                        <span style="color: #94a3b8; font-size: 0.9rem;">${new Date().toLocaleTimeString()}</span>
+                                        <span class="status">✓ Success</span>
+                                    </div>
+                                </div>
+                                <div class="error-box">
+                                    <div style="margin-bottom: 8px;"><strong>${errorTitle}</strong></div>
+                                    <div style="color: #cbd5e1; margin-bottom: 8px;">${errorExplanation}</div>
+                                    <div style="color: #94a3b8; font-size: 0.9rem; margin-bottom: 12px;">
+                                        <strong>Error:</strong> ${parseError.message}
+                                    </div>
+                                    ${isTruncated ? `
+                                        <div style="padding: 12px; background: rgba(251, 191, 36, 0.1); border-left: 3px solid #fbbf24; border-radius: 4px; margin-bottom: 12px;">
+                                            <strong style="color: #fbbf24;">💡 Suggested Fix:</strong>
+                                            <ul style="margin-top: 8px; margin-left: 20px; color: #cbd5e1; font-size: 0.9rem;">
+                                                <li>Increase the max_tokens parameter in your backend LLM call</li>
+                                                <li>Request a more concise response format from the LLM</li>
+                                                <li>Check backend logs for response truncation warnings</li>
+                                            </ul>
+                                        </div>
+                                    ` : ''}
+                                    <details style="margin-top: 12px;">
+                                        <summary style="cursor: pointer; color: #a78bfa; user-select: none;">🔍 View raw response (${recommendation.length} characters)</summary>
+                                        <pre style="margin-top: 8px; padding: 12px; background: rgba(0,0,0,0.3); border-radius: 4px; overflow-x: auto; font-size: 0.85rem; max-height: 400px; overflow-y: auto;">${recommendation.substring(0, 2000)}${recommendation.length > 2000 ? '\n\n... (truncated for display)' : ''}</pre>
+                                    </details>
+                                </div>
+                            `;
+                            return;
+                        }
+                    }
+
+                    console.log("[v0] Parsed recommendation:", recommendation);
+
+                    // Display top recommendations
+                    if (recommendation.top_recommendation || recommendation.runner_up || recommendation.budget_option) {
+                        content += '<div class="recommendations">';
+
+                        if (recommendation.top_recommendation) {
+                            content += `
+                                <div class="recommendation-card top-pick">
+                                    <div class="card-type top">★ Top Pick</div>
+                                    <div class="product-name">${recommendation.top_recommendation.product_name}</div>
+                                    <div class="product-price">₹${recommendation.top_recommendation.price}</div>
+                                    <div class="product-reason">${recommendation.top_recommendation.reason}</div>
+                                </div>
+                            `;
+                        }
+
+                        if (recommendation.runner_up) {
+                            content += `
+                                <div class="recommendation-card">
+                                    <div class="card-type">Second Choice</div>
+                                    <div class="product-name">${recommendation.runner_up.product_name}</div>
+                                    <div class="product-price">₹${recommendation.runner_up.price}</div>
+                                    <div class="product-reason">${recommendation.runner_up.reason}</div>
+                                </div>
+                            `;
+                        }
+
+                        if (recommendation.budget_option) {
+                            content += `
+                                <div class="recommendation-card">
+                                    <div class="card-type">Budget Option</div>
+                                    <div class="product-name">${recommendation.budget_option.product_name}</div>
+                                    <div class="product-price">₹${recommendation.budget_option.price}</div>
+                                    <div class="product-reason">${recommendation.budget_option.reason}</div>
+                                </div>
+                            `;
+                        }
+
+                        content += '</div>';
+                    }
+
+                    // Display analysis
+                    if (recommendation.analysis) {
+                        const analysis = recommendation.analysis;
+                        content += `
+                            <div class="analysis-section">
+                                <div class="analysis-title">Analysis</div>
+                                <div class="analysis-grid">
+                                    <div class="analysis-item">
+                                        <div class="analysis-label">Total Products Analyzed</div>
+                                        <div class="analysis-value">${analysis.total_products_analyzed || 0}</div>
+                                    </div>
+                                    <div class="analysis-item">
+                                        <div class="analysis-label">Price Range</div>
+                                        <div class="analysis-value">₹${analysis.price_range || 'N/A'}</div>
+                                    </div>
+                                </div>
+                        `;
+
+                        if (analysis.key_findings && Array.isArray(analysis.key_findings)) {
+                            content += `
+                                <div style="margin-bottom: 16px;">
+                                    <strong style="color: #cbd5e1;">Key Findings:</strong>
+                                    <ul class="findings-list">
+                                        ${analysis.key_findings.map(f => `<li>${f}</li>`).join('')}
+                                    </ul>
+                                </div>
+                            `;
+                        }
+
+                        if (analysis.buying_advice) {
+                            content += `
+                                <div class="advice-box">
+                                    <div class="advice-title">Buying Advice</div>
+                                    <div class="advice-text">${analysis.buying_advice}</div>
+                                </div>
+                            `;
+                        }
+
+                        content += '</div>';
+                    }
+
+                    // Display all products ranked
+                    if (recommendation.all_products_ranked && Array.isArray(recommendation.all_products_ranked)) {
+                        content += `
+                            <div style="margin-top: 24px;">
+                                <h3 style="color: #f1f5f9; margin-bottom: 16px;">All Products Ranked</h3>
+                                <table class="products-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Product Name</th>
+                                            <th>Price</th>
+                                            <th>Score</th>
+                                            <th>Details</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        ${recommendation.all_products_ranked.map(p => `
+                                            <tr>
+                                                <td>${p.name}</td>
+                                                <td>₹${p.price}</td>
+                                                <td class="score">${p.score}</td>
+                                                <td style="font-size: 0.9rem;">
+                                                    Pros: ${p.pros.join(', ')}<br>
+                                                    Cons: ${p.cons.join(', ')}
+                                                </td>
+                                            </tr>
+                                        `).join('')}
+                                    </tbody>
+                                </table>
+                            </div>
+                        `;
+                    }
+                } catch (error) {
+                    console.error("[v0] Parsing error:", error);
+                    content += `<div class="error-box">Failed to parse recommendation data: ${error.message}</div>`;
+                }
+            }
+
+            // Fallback for other responses
+            if (!data.url && !data.recommendation && data.message) {
+                content += `<div style="color: #cbd5e1; margin-top: 16px;">${data.message}</div>`;
+            }
+
+            resultEl.innerHTML = content;
+        }
+
+        function extractYouTubeId(url) {
+            const patterns = [
+                /(?:youtube\.com\/watch\?v=|youtu\.be\/)([a-zA-Z0-9_-]{11})/,
+                /(?:youtube\.com\/embed\/)([a-zA-Z0-9_-]{11})/
+            ];
+            for (const pattern of patterns) {
+                const match = url.match(pattern);
+                if (match) return match[1];
+            }
+            return null;
+        }
+
+        function retryCommand(cmd) {
+            document.getElementById('commandInput').value = cmd;
+            sendCommand();
+        }
+
+        // Allow Enter key to send
+        document.getElementById('commandInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendCommand();
+        });
+
+        // Load recent commands on page load
+        updateRecentCommandsUI();
+    </script>
+</body>
+</html>
